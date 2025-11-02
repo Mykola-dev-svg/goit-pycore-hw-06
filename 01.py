@@ -2,34 +2,35 @@ from collections import UserDict
 import re
 
 class Field:
-    def __init__(self, value):
+    def __init__(self, value: str):
         self.value = value
 
     def __str__(self):
         return str(self.value)
 
 class Name(Field):
-    def __init__(self, value):
+    def __init__(self, value: str):
         if not value:
             raise ValueError("Назва не може бути пустою")
         super().__init__(value)
         
 class Phone(Field):
-    def __init__(self, value):
+    def __init__(self, value: str):
         self.value = None
         self.set(value)
         
-    def set(self, value):
+    def set(self, value: str):
         if not re.fullmatch(r'\d{10}',value):
             raise ValueError("Номер телефону має складатися рівно з 10 цифр")
         self.value = value
 
 class Record:
-    def __init__(self, name):
+    def __init__(self, name: str):
         self.name = Name(name)
         self.phones = []
+    
 
-    def add_phone(self, phone):
+    def add_phone(self, phone: str):
         self.phones.append(Phone(phone))
         
     def remove_phone(self, phone: str):
